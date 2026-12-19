@@ -1,0 +1,6 @@
+namespace: your_namespace
+name: your_collection
+version: 1.0.0
+readme: README.md
+authors:
+  - Adhideb
