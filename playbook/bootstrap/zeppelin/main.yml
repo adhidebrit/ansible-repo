@@ -6,3 +6,19 @@
       ansible.builtin.dnf:
         name: htop
         state: present
+
+    - name: Install httpd
+      ansible.builtin.dnf:
+        name: httpd
+        state: present
+
+    - name: Write test page
+      ansible.builtin.copy:
+        dest: /var/www/html/index.html
+        content: "Hello from {{ ansible_hostname }} (ansible)\n"
+
+    - name: Start httpd
+      ansible.builtin.service:
+        name: httpd
+        state: started
+        enabled: true
