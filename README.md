@@ -1,9 +1,31 @@
-My Ansible hands-on collection
+# Ansible Hands-on Collection (`adhideb.handson`)
 
-use these cmd to check ansible
+A practice project to learn Ansible automation: how to organise code as a
+collection, install it from GitHub and run it on a server or a container.
 
-sudo dnf install -y ansible-core git
-sudo systemctl disable --now httpd
-ansible-galaxy collection install git+https://github.com/adhidebrit/ansible-repo.git,ansible-hands-on --force
-ansible-playbook adhideb.handson.site
-curl http://localhost
+## What this project does
+
+| Environment | Playbook | Role | Result |
+|---|---|---|---|
+| AWS EC2 (Amazon Linux 2023) | `playbooks/site.yml` | `nginx_setup` | Installs nginx, publishes a web page, starts the service |
+| Docker (Debian container) | `playbooks/docker.yml` | `tools_setup` | Installs `jq` and `tree`, creates a text report |
+
+## Project structure
+
+```
+ansible-repo/
+├── galaxy.yml              # Collection name and version
+├── meta/runtime.yml        # Minimum Ansible version
+├── playbooks/              # Which role to run, and where
+├── roles/
+│   ├── nginx_setup/
+│   └── tools_setup/
+├── Dockerfile              # Builds the Ansible image
+└── docker-compose.yml      # Runs the container
+```
+
+## Concepts used
+
+- **Playbook:** selects the hosts and the roles.
+- **Role:** a reusable unit for one job.
+- **Tasks:** steps that run from top

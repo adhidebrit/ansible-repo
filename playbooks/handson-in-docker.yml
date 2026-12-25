@@ -1,0 +1,5 @@
+- name: Practise in a container
+  hosts: localhost
+  connection: local
+  roles:
+    - adhideb.handson.tools_setup

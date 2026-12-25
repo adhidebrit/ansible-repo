@@ -1,0 +1,6 @@
+Owner: {{ tools_owner }}
+OS: {{ ansible_facts['distribution'] }}
+Tools:
+{% for tool in tools_packages %}
+- {{ tool }}
+{% endfor %}

@@ -1,0 +1,7 @@
+---
+services:
+  ansible:
+    build: .
+    working_dir: /work
+    volumes:
+      - .:/work

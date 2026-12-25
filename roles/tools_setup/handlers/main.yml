@@ -1,0 +1,2 @@
+- name: Record the change
+  ansible.builtin.shell: date >> /tmp/changes.log

@@ -1,0 +1,23 @@
+- name: Install the tools
+  ansible.builtin.apt:
+    name: "{{ tools_packages }}"
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Create a report from a template
+  ansible.builtin.template:
+    src: report.txt.j2
+    dest: "{{ report_file }}"
+    mode: "0644"
+  notify: Record the change
+
+- name: Check the jq version
+  ansible.builtin.command: jq --version
+  register: jq_version
+  changed_when: false
+
+- name: Show the jq version
+  ansible.builtin.debug:
+    msg: "Installed {{ jq_version.stdout }}"
+  when: jq_version.rc == 0
