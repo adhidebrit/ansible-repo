@@ -1,0 +1,6 @@
+- name: Set up the web server
+  hosts: localhost
+  connection: local
+  become: true
+  roles:
+    - adhideb.handson.nginx_setup

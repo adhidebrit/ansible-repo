@@ -1,0 +1,17 @@
+- name: Install the package
+  ansible.builtin.dnf:
+    name: "{{ package_name }}"
+    state: present
+  notify: Restart the service
+
+- name: Create the web page
+  ansible.builtin.template:
+    src: index.html.j2
+    dest: /usr/share/nginx/html/index.html
+    mode: "0644"
+
+- name: Start and enable the service
+  ansible.builtin.service:
+    name: "{{ package_name }}"
+    state: started
+    enabled: true
