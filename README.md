@@ -29,3 +29,13 @@ ansible-repo/
 - **Playbook:** selects the hosts and the roles.
 - **Role:** a reusable unit for one job.
 - **Tasks:** steps that run from top
+
+To execute the ansible repo as collection run these
+ansible-galaxy collection install /work --force
+ansible-playbook adhideb.handson.h_a_docker
+
+After executing to test run these cmds
+jq --version           # prints a version, such as jq-1.7
+tree --version         # prints the tree version
+cat /tmp/report.txt    # template and variables
+cat /tmp/changes.log   # one timestamp each time the handler ran
